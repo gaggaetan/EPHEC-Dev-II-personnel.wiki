@@ -25,33 +25,33 @@ Priorité : moyenne (mais objectif final)
 2.   commande an ligne de commande
 
 Descriptions : Le programme aura aussi des mini scripts python à coter que l'on pourra lancer séparément pour : 
--  Ajouter des nouveaux site/serveurs.
--  supprimer des site/serveurs.
--  modifier l'analyse des site/serveurs.
+-  Ajouter des nouveaux site/serveurs. (avec en paramètre l'IP pour accéder au site/serveur, le type qu'il faut surveiller (site/serveur) pour afficher les bonnes choses sur le collones,le script supplémentaire pour faire des analyse personnaliser)
+-  supprimer des site/serveurs. (avec en paramètre l'IP du site/serveur qu'il faut supprimer du dashboard)
+-  modifier l'analyse des site/serveurs. (avec en paramètre l'IP du serveur/site qu'il faut modifier, le nouveau script qu'il faut utiliser)
 
 Priorité : moyenne
 
 3.   Les indicateur de performance
 
-Descriptions : Les indicateurs de performance sur le Dashboard sont multiples et comprennent au minimum : le résultat de la requête HTTP vers le site avec son éventuelles erreurs ainsi que la connectivité IP des différents serveurs. Les autres seront rajouter en fonction du site, type de serveur que nous devons surveiller.
+Descriptions : Les indicateurs de performance sur le Dashboard sont multiples et comprennent au minimum : le résultat de la requête HTTP vers le site avec son éventuelles erreurs ainsi que la connectivité IP des différents serveurs. Il y aura des colonnes qui seront spécifiques au type de chose que l'on surveille : site et serveurs . Une dernière colonne sera réserver à l'affichage du retour du script privé que chaque site/serveur peut avoir pour surveiller une spécificité personnelle de celle-ci.
 
 Priorité : élevé 
 
 4.   Interface en ligne de commande 
 
-Descriptions : Le client souhaite avoir la possibilité d'effectuer des investigations plus approfondies sur un site/hébergements  en particulier, en utilisant la ligne de commande pour obtenir des informations plus détaillées sur l'état des services. Au minimum, les informations supplémentaires grâce à la ligne de commande devront inclure : les ports ouverts sur le serveur et le temps de chargement de la page d'accueil du site.
+Descriptions : Le client souhaite avoir la possibilité d'effectuer des investigations plus approfondies sur un site/hébergements  en particulier, en utilisant la ligne de commande et l'IP du site/hébergent pour obtenir des informations plus détaillées sur l'état de ses services. Les informations supplémentaires grâce à la ligne de commande devront inclure : les ports ouverts sur le serveur et le temps de chargement de la page d'accueil du site.
 
 Priorité : élevé 
 
 5.   Configuration personnalisé 
 
-Descriptions : Chaque site développé par le client peut avoir des besoins différents, c'est pourquoi il doit être possible de configurer des tests personnalisés pour chacun d'entre eux. ceux ci se font par un script python externe qui peut se lancer et renvoyer le résultat que l'on affiche (dans une colonne supplémentaire appelé "perso")
+Descriptions : Chaque site développé par le client peut avoir des besoins différents, c'est pourquoi il doit être possible de configurer des tests personnalisés pour chacun d'entre eux. ceux ci se font par un script python externe qui peut se lancer et renvoyer le résultat que l'on affiche (dans le dashboard avec une colonne supplémentaire appelé "perso")
 
 Priorité : moyenne 
 
 6.   L’historique 
 
-Descriptions : Le client demande que toutes les données de performances et de disponibilité soient sauvegardées sur un serveur. Cette sauvegarde sera sur un fichier texte par site/serveur que nous devons surveiller, leur nom sera "log_NOM DU SITE".
+Descriptions : Le client demande que toutes les données de performances et de disponibilité soient sauvegardées sur un serveur. Cette sauvegarde sera sur un fichier texte par site/serveur que nous devons surveiller, leurs nom sera "log_NOM DU SITE".
 
 Priorité : moyenne 
 

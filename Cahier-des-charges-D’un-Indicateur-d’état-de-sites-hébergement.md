@@ -1,4 +1,4 @@
-# Cahier des charges "d'un indicateur d'état de sites/hébergement".
+# Cahier des charges "D'un indicateur d'état de sites/hébergement".
 
 ## introduction
 Géraldine Durand, une développeuse web full stack travaillant en freelance depuis plus de 10 ans me contacte pour développer un outil visant à centraliser la surveillance et la gestion des sites web de ses clients.

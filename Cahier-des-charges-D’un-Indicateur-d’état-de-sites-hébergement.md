@@ -14,27 +14,39 @@ Le client impose le développement en Python et doit contenir un Dashboard résu
 
 ## fonctionnalité
 1.   Le Dashboard de surveillance.
+
 Descriptions : Le client a besoin d'un tableau de bord (Dashboard) qui affiche l'ensemble des hébergements  en un seul coup d'œil, avec la capacité de visualiser leur état et de recevoir des indices sur les éventuels problèmes.
+
 Priorité : moyenne (mais objectif final)
 
 2.   Les indicateur de performance
+
 Descriptions : Les indicateurs de performance sont multiples et comprennent au minimum dans le Dashboard : le résultat de la requête HTTP vers le site avec son éventuelles erreurs ainsi que la connectivité IP des différents serveurs.
+
 Priorité : élevé 
 
 3.   Interface en ligne de commande 
+
 Descriptions : Le client souhaite avoir la possibilité d'effectuer des investigations plus approfondies sur un site/hébergements  en particulier, en utilisant la ligne de commande pour obtenir des informations plus détaillées sur l'état des services. Au minimum, les informations supplémentaires grâce à la ligne de commande devront inclure : les ports ouverts sur le serveur et le temps de chargement de la page d'accueil du site.
+
 Priorité : élevé 
 
 4.   Configuration personnalisé 
+
 Descriptions : Chaque site développé par le client peut avoir des besoins différents, c'est pourquoi il doit être possible de configurer des tests personnalisés pour chacun d'entre eux.
+
 Priorité : moyenne 
 
 5.   L’historique 
+
 Descriptions Le client demande que toutes les données de performances et de disponibilité soient sauvegardées sur un serveur.
+
 Priorité : moyenne 
 
 6.   Système de notifications
+
 Descriptions : En cas de problèmes, un système de notification doit être mis en place pour assurer une réactivité rapide. À la demande du client, ce système peut être désactivé le week-end ou éventuellement la nuit. Cependant, les notifications doivent être en attente et être reçues dès la réactivation du système. Les types de notification pouvant être reçus sont soit par e-mail ou par SMS pour les situations d'urgence les plus graves.
+
 Priorité : faible 
 
 ## gestion de projet

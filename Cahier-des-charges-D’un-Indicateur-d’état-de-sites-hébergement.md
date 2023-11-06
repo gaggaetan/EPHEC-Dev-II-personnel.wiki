@@ -3,12 +3,11 @@
 ## introduction
 Géraldine Durand, une développeuse web full stack travaillant en freelance depuis plus de 10 ans me contacte pour développer un outil visant à centraliser la surveillance et la gestion des sites web de ses clients.
 
+## contexte
+Dans le cadre de son métier, Géraldine Durand travaille avec de nombreuses petites entreprises. Elles lui demandent de développer et d'héberger de nombreux petits sites, des serveurs dédiés, des VPN et d'autres types d'infrastructures. De plus, de temps en temps, elle est chargée de la maintenance de ces éléments. Malheureusement, la maintenance de ces nombreux sites lui demande beaucoup de temps. C'est pourquoi elle souhaiterait simplifier sa tâche en disposant d'un outil qui lui permette de garantir le bon fonctionnement de ceux-ci.
 
 ## Profil de l’utilisatrice
 L'application demandée à développer sera utilisée par son demandeur, Géraldine Durand. Elle est une développeuse web full stack et travaille en freelance.
-
-## contexte
-Dans le cadre de son métier, Géraldine Durand travaille avec de nombreuses petites entreprises. Elles lui demandent de développer et d'héberger de nombreux petits sites, des serveurs dédiés, des VPN et d'autres types d'infrastructures. De plus, de temps en temps, elle est chargée de la maintenance de ces éléments. Malheureusement, la maintenance de ces nombreux sites lui demande beaucoup de temps. C'est pourquoi elle souhaiterait simplifier sa tâche en disposant d'un outil qui lui permette de garantir le bon fonctionnement de ceux-ci.
 
 ## objectif
 Programmer un outil qui permet à la cliente d'observer de manière plus efficace l'état de fonctionnement des sites dont elle doit assurer l'hébergement. Le tout doit avoir un Dashboard avec tous les hébergement et leur états de fonctionnement. En plus de cela on doit pouvoir avoir plus d’information à propos de ceux-ci avec le terminal de commande.
@@ -67,6 +66,10 @@ Le projet se déroulera sur 7 semaines, s'étendant jusqu'à la seconde moitié 
 Il sera entièrement développé par Gaëtan Carbonnelle sous forme de sprints d'une semaines allant du lundi matin au vendredi soir, avec des points d'avancement réguliers avec le client tous les lundi après midi. (6/11, 13/11, 20/11, 27/11, 04/12, 11/12, 18/12) 
 La facturation sera basée sur le nombre d'heures effectuées par Gaëtan Carbonnelle, payer 13,5€ par heure. Le payement sera effectuer en 2 étapes, une à la moitie du Project et un deuxième à sa fin.
 Une estimation du montant total est de 3 969€ en travaillant 42h par semaine sur 7 semaines.
+
+## Validation du Project
+Pour la validation du projet jusqu'à son produit final, il est essentiel que toutes les fonctionnalités mentionnées précédemment soient intégrées. De plus, l'ajout de nouvelles fonctionnalités plus petites est envisageable, mais il doit être effectué de manière réfléchie pour éviter une surcharge du travail au programmeur ou des dépassements de budget au client.
+
 
 ## la MVP
 La MVP (Minimum Viable Product) qui sera rendue le 13/11/2023 comprendra un script Python à exécuter en ligne de commande. Ce script aura pour but d'afficher les informations de surveillance pour un site défini au préalable dans le script.

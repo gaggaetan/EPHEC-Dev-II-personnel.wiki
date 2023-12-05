@@ -2,7 +2,7 @@ Voila le lien vers le programme : [ici](https://github.com/gaggaetan/EPHEC-Dev-I
 
 voila le lien vers la synthèse APP‐OO‐1 et APP‐OO‐2: [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/wiki/Synth%C3%A8se-APP%E2%80%90OO%E2%80%901-et-APP%E2%80%90OO%E2%80%902)
 
-les modification dans le code suite à vos commentaires:
+Les modification dans le code suite à vos commentaires:
    - J'ai écrit les exceptions pour les méthodes qui pouvait avoir en avoir une. (dans le if _main_)
    - J'ai changer les commentaires des raise qui était du code et non des réels commentaires explicatif.
    - J'ai ajouter des guetteur dans ma classe fraction pour les self._simNum et self.simDen. il y en avait déjà pour self.__num et self.__den .

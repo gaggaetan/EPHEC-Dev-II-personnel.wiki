@@ -1,6 +1,6 @@
 Voila le lien vers le programme : [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/tree/647a275975b74a77593b5b4492236258db41a948/TP7)
 
-voila le lien vers la synthèse APP‐OO‐1 et APP‐OO‐2: [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/wiki/Synth%C3%A8se-APP%E2%80%90OO%E2%80%901-et-APP%E2%80%90OO%E2%80%902) (désolé s'il y a des erreurs de francais, je suis dyslexique et je n'ai pas voullu le passer dans chatgpt,.. pour montrer que c'était bien moi qui l'avais fait)
+voila le lien vers la synthèse APP‐OO‐1 et APP‐OO‐2: [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/wiki/Synth%C3%A8se-APP%E2%80%90OO%E2%80%901-et-APP%E2%80%90OO%E2%80%902)
 
 Les modification dans le code suite à vos commentaires:
    - J'ai écrit les exceptions pour les méthodes qui pouvait avoir en avoir une. (dans le if _main_)

@@ -1,6 +1,6 @@
 Voila le lien vers le programme : [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/tree/647a275975b74a77593b5b4492236258db41a948/TP7)
 
-voila le lien vers la synthèse : [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/wiki/Synth%C3%A8se-APP%E2%80%90OO%E2%80%901-et-APP%E2%80%90OO%E2%80%902)
+voila le lien vers la synthèse APP‐OO‐1 et APP‐OO‐2: [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/wiki/Synth%C3%A8se-APP%E2%80%90OO%E2%80%901-et-APP%E2%80%90OO%E2%80%902)
 
 les modification dans le code suite à vos commentaires:
    - J'ai écrit les exceptions pour les méthodes qui pouvait avoir en avoir une. (dans le if _main_)

@@ -13,7 +13,7 @@
 - __Links :__ Cette commande permet d'ouvrir un site web à partir d'une URL en ligne de commande. Cela confirme le bon fonctionnement de la connexion et s'assure que le serveur DNS remplit efficacement son rôle de conversion d'URL en adresse IP. _Mon Utilisation :_ J’ai utiliser cette commande à la fin de ma correction de bug pour être sur que le client1 est connecter à internet.
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/5702d3a7-23c0-49fe-8b31-7f99ce692d28)
 
-- Wireshrark : cette application permet d'analyser les paquets qui sont envoyés sur le réseau et de lire leur contenu. Cela facilite la détection d'erreurs dans les protocoles applicatifs. _Mon Utilisation :_J'ai utiliser wireshark pour analyser les informations que fessait passer le serveur DHCP au client1 et remarquer qu'il y a pas l'adresse IP du serveur DNS.
+- Wireshrark : cette application permet d'analyser les paquets qui sont envoyés sur le réseau et de lire leur contenu. Cela facilite la détection d'erreurs dans les protocoles applicatifs. _Mon Utilisation :_ J'ai utiliser wireshark pour analyser les informations que fessait passer le serveur DHCP au client1 et remarquer qu'il y a pas l'adresse IP du serveur DNS.
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1c89c5e8-948e-4be0-837e-7fa62da3e370)
 
 ## Symptôme collecté

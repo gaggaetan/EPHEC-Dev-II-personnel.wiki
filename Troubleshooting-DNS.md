@@ -1,3 +1,9 @@
+
+- **Nom :** Carbonnelle
+- **Prénom :** Gaêtan
+- **Classe :**  2TL2
+- **Date :** 11/12/2023
+
 # Situation 1
 ## Outils utilisé & leur utilisation dans mon càs 
 - __Ifconfig :__ Cette commande permet de voir quel sont toutes les caractéristiques réseau qu’un appareil. Elle permet par exemple de voir à quel IP l’appareil est connecté et s’il en a bien une. _Mon Utilisation :_ j’ai utiliser cette commande pour vérifier si le client1 avait bien reçu une IP valide de la part du serveur DHCP.
@@ -34,7 +40,7 @@ Pour résoudre ce problème où le serveur DHCP ne transmet pas l'IP du serveur 
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/960f39c7-69af-4fb8-a372-de06bf7fe53f)
 
 ## Symptôme collecté
-Après le lancement de la simulation ainsi que des services DHCP et DNS, j’ai pu réaliser un test rapide avec le client1 pour confirmer sa connexion à Internet et le bon fonctionnement du serveur DNS en utilisant la commande ping avec l'adresse IP [www.google.com](http://www.google.com/). Ensuite, la cliente nous a informé qu'elle n'arrive plus à accéder au site sur l'intranet de l'entreprise. Pour vérifier cela, j’ai effectuer un ping vers le site [www.formation.lab](http://www.formation.lab/), et il semble y avoir effectivement un problème de résolution de cette URL spécifique.
+Après le lancement de la simulation ainsi que des services DHCP, DNS et SOA, j’ai pu réaliser un test rapide avec le client1 pour confirmer sa connexion à Internet et le bon fonctionnement du serveur DNS en utilisant la commande ping avec l'adresse IP [www.google.com](http://www.google.com/). Ensuite, la cliente nous a informé qu'elle n'arrive plus à accéder au site sur l'intranet de l'entreprise. Pour vérifier cela, j’ai effectuer un ping vers le site [www.formation.lab](http://www.formation.lab/), et il semble y avoir effectivement un problème de résolution de cette URL spécifique.
 Pour examiner plus en détail les réponses du DNS, j’ai lancer une capture Wireshark sur le réseau et refaire un ping afin d'analyser les réponses du DNS. Après avoir effectué cette opération, il devient apparent que le DNS ne renvoie pas du tout l'adresse IP du serveur contenant l'intranet, mais quelque chose de totalement différent.
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/0eade322-43a1-48e8-917d-9630bda108e1)
 On peut aussi le voir avec la commande nslookup [www.formation.lab](http://www.formation.lab/) que le serveru DNS ne répond pas avec l’adresse IP du server www de l’intranet:
@@ -50,4 +56,21 @@ Une fois fait cela, on peut relancer le serveur DNS avec la commande named -g, p
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/2a9df8e1-37d3-4dbf-bdb1-ec3724ea44ff)
 On peut donc réanalyser la requête avec Wireshrark, et on peut donc voir que le DNS répond bel et bien avec l’IP de sur serveur www de l’intranet.
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/dff519a7-bb42-41ff-bddd-3e8a61d5c7cb)
-Dans tout cela, il ne faut pas oublier de lancer le serveur SOA avec la commande named -g pour qu'il puisse répondre avec la bonne adresse IP de www au client. Et aussi, une dernière chose, pour que le client puisse effectivement se connecter au site [www.formation.lab](http://www.formation.lab/) de l'intranet, il faut également lancer le serveur www et le configurer comme indiqué dans le TP9.
+Dans tout cela, il ne faut pas oublier de lancer le serveur SOA avec la commande _named -g_ pour qu'il puisse répondre avec la bonne adresse IP de www au client. Et aussi, une dernière chose, pour que le client puisse effectivement se connecter au site [www.formation.lab](http://www.formation.lab/) de l'intranet, il faut également lancer le serveur www et le configurer comme indiqué dans le TP9.
+
+# Situation 3
+
+## Outils utilisé & leur utilisation dans mon càs:
+- Les anciennes commandes de la situation 1 & 2
+
+## Symptôme collecté
+Après le lancement de la simulation ainsi que des services DHCP et DNS, en essayant de lancer le serveur SOA, j'ai constaté que la zone formation.lab n'a pas pu se démarrer correctement.
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/99f6bd50-8adc-4dea-8195-3e712026acb0)
+
+## Explication du bug & Proposition de solution
+Suite à ce constat, je suis allé voir dans le fichier contenant la zone dans _etc/bind/formation.lab_. Après une rapide comparaison entre les fichiers SOA de nos TP qui fonctionnaient bien et ceux de ce dépannage, j'ai remarqué qu'il y avait quelques erreurs. Il manquait le point après le nom de domaine. Ce point sert à indiquer à la zone que le domaine est terminé. La deuxième correction concerne la ligne _@ IN MX 10 mail_, qu'il faut changer en _@ IN MX 10 mail.formation.lab._ . Il est nécessaire ici de préciser le nom de domaine. 
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/dbc825a6-adde-4082-82bc-17d582c61a4f)
+Après ce changement on peut relancer le SOA sans erreur et tester avec le client de ping par exemple www.formation.lab pour confirmer qu’il arrive bel et bien à se connecter à l’intranet:
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/2aaf491b-2866-4afc-b2ea-2d1070164af7)
+Où même vérifier si le SOA rend bel et bien la bonne adresse IP à l’URL [www.formation.lab](http://www.formation.lab/) qui est 192.168.0.4 .
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/d63d1154-8102-46b6-859f-bf936e2427a6)

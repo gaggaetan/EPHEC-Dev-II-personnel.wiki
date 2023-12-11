@@ -17,14 +17,37 @@
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1c89c5e8-948e-4be0-837e-7fa62da3e370)
 
 ## Symptôme collecté
-Après le lancement de la simulation ainsi que du service DHCP et DNS, nous pouvons effectuer un test avec le client1 pour vérifier s'il est effectivement connecté à Internet en utilisant la commande ping avec l'adresse IP 8.8.8.8 ([www.google.com](http://www.google.com/)). Une fois cette étape réussie, nous procéderons à un nouveau test de la connectivité à Internet en utilisant le pigne avec une URL. Cela nécessitera que le client passe par le DNS et donc vérifier son fonctionnement. Malheureusement, cette tentative échoue, indiquant un problème lié au DNS. Afin de déterminer à quel DNS le client1 est connecté, nous pouvons consulter le fichier : etc/resolv.conf. En examinant ce fichier, il est notable qu'aucun DNS n'a été attribué, suggérant que le serveur DHCP n'a pas fourni cette information.
+Après le lancement de la simulation ainsi que du service DHCP et DNS, nous pouvons effectuer un test avec le client1 pour vérifier s'il est effectivement connecté à Internet en utilisant la commande ping avec l'adresse IP 8.8.8.8 ([www.google.com](http://www.google.com/)). Une fois cette étape réussie, nous procéderons à un nouveau test de la connectivité à Internet en utilisant le pigne avec une URL. Cela nécessitera que le client passe par le DNS et donc vérifier son fonctionnement. Malheureusement, cette tentative échoue, indiquant un problème lié au DNS. Afin de déterminer à quel DNS le client1 est connecté, nous pouvons consulter le fichier : _etc/resolv.conf_. En examinant ce fichier, il est notable qu'aucun DNS n'a été attribué, suggérant que le serveur DHCP n'a pas fourni cette information.
 
 ## Explication du bug
 
-Dans le but d'analyser ce problème lié au DNS, nous pouvons utiliser Wireshark pour vérifier si le serveur DHCP transmet toutes les informations réseau nécessaires lorsqu'un client fait une demande d'adresse IP donc l’IP du serveur DNS. Pour ce faire, nous devons lancer une capture du réseau avec Wireshrark et refaire une demande d'IP auprès du serveur DHCP (en utilisant la commande dhclient -r | dhclient). Après cela, en analysant les données capturées sur Wireshark, on peut effectivement constater que le serveur DHCP ne transmet aucune information concernant le DNS.
+Dans le but d'analyser ce problème lié au DNS, nous pouvons utiliser Wireshark pour vérifier si le serveur DHCP transmet toutes les informations réseau nécessaires lorsqu'un client fait une demande d'adresse IP donc l’IP du serveur DNS. Pour ce faire, nous devons lancer une capture du réseau avec Wireshrark et refaire une demande d'IP auprès du serveur DHCP (en utilisant la commande _dhclient -r | dhclient_). Après cela, en analysant les données capturées sur Wireshark, on peut effectivement constater que le serveur DHCP ne transmet aucune information concernant le DNS.
 
 ## Proposition de solution
-Pour résoudre ce problème où le serveur DHCP ne transmet pas l'IP du serveur DNS du réseau, il suffit d'ajouter la ligne suivante : option domain-name-servers 192.168.0.1; dans le fichier etc/dhcp/dhcpd.conf, au niveau des informations fournies par le serveur. Cette petite ligne de code permet de dire que l’IP du serveur DNS sur le réseau est 192.168.0.1 .
+Pour résoudre ce problème où le serveur DHCP ne transmet pas l'IP du serveur DNS du réseau, il suffit d'ajouter la ligne suivante : _option domain-name-servers 192.168.0.1;_ dans le fichier _etc/dhcp/dhcpd.conf_, au niveau des informations fournies par le serveur. Cette petite ligne de code permet de dire que l’IP du serveur DNS sur le réseau est 192.168.0.1 .
 
-# situation 2
+# Situation 2
+## Outils utilisé & leur utilisation dans mon càs 
+- Les anciennes commandes de la situation 1
+- __nslookup :__ Cette commande permet de récupérer l'IP d'un site à partir d'une URL et vice-versa. Elle est utile pour vérifier si le DNS parvient à trouver l'adresse IP associée à une URL. _Mon Utilisation :_ J'ai employé cette commande sur le client pour vérifier si le serveur DNS pouvait correctement trouver l'adresse IP du site [www.formation.lab](http://www.formation.lab/). Initialement, il indiquait une impossibilité de trouver l'adresse IP, mais suite à ma correction de l'erreur, il était en mesure de le localiser correctement.
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/491a5216-eb3b-4a8e-a155-aef5a7b13f5e)
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/960f39c7-69af-4fb8-a372-de06bf7fe53f)
 
+## Symptôme collecté
+Après le lancement de la simulation ainsi que des services DHCP et DNS, j’ai pu réaliser un test rapide avec le client1 pour confirmer sa connexion à Internet et le bon fonctionnement du serveur DNS en utilisant la commande ping avec l'adresse IP [www.google.com](http://www.google.com/). Ensuite, la cliente nous a informé qu'elle n'arrive plus à accéder au site sur l'intranet de l'entreprise. Pour vérifier cela, j’ai effectuer un ping vers le site [www.formation.lab](http://www.formation.lab/), et il semble y avoir effectivement un problème de résolution de cette URL spécifique.
+Pour examiner plus en détail les réponses du DNS, j’ai lancer une capture Wireshark sur le réseau et refaire un ping afin d'analyser les réponses du DNS. Après avoir effectué cette opération, il devient apparent que le DNS ne renvoie pas du tout l'adresse IP du serveur contenant l'intranet, mais quelque chose de totalement différent.
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/0eade322-43a1-48e8-917d-9630bda108e1)
+On peut aussi le voir avec la commande nslookup [www.formation.lab](http://www.formation.lab/) que le serveru DNS ne répond pas avec l’adresse IP du server www de l’intranet:
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/d79b1aea-bd47-4c12-9773-eff97a642c54)
+
+## Explication du bug
+Nous pouvons constater ici que le DNS ne nous répond pas du tout avec la bonne adresse IP, comme s'il n'avait pas été configuré pour la zone formation.lab. Une zone qui devrait renvoyer la requête vers le SOA qui dira quel adresse IP répondre.
+
+## Proposition de solution
+Pour résoudre ce souci, on va devoir modifier la configuration du serveur DNS pour lui ajouter la zone formation.lab qui va rediriger la requête vers le serveur SOA, afin que celui-ci puisse bien traiter la demande et rendre la bonne adresse IP demandée. Le fichier à modifier est le _etc/bind/resolv.conf_, et nous devons y rajouter ce bout de code qui va indiquer que toute requête vers cette zone sera redirigée vers le SOA qui est en 192.168.0.2 : 
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1797552c-1a1b-4972-9e9b-3a40c03c2079)
+Une fois fait cela, on peut relancer le serveur DNS avec la commande named -g, pour ensuite refaire un ping avec le client vers l’intranet :
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/2a9df8e1-37d3-4dbf-bdb1-ec3724ea44ff)
+On peut donc réanalyser la requête avec Wireshrark, et on peut donc voir que le DNS répond bel et bien avec l’IP de sur serveur www de l’intranet.
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/dff519a7-bb42-41ff-bddd-3e8a61d5c7cb)
+Dans tout cela, il ne faut pas oublier de lancer le serveur SOA avec la commande named -g pour qu'il puisse répondre avec la bonne adresse IP de www au client. Et aussi, une dernière chose, pour que le client puisse effectivement se connecter au site [www.formation.lab](http://www.formation.lab/) de l'intranet, il faut également lancer le serveur www et le configurer comme indiqué dans le TP9.

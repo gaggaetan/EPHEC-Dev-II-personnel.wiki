@@ -30,7 +30,44 @@ si vous voulez en savoir plus sur ce que veulent dire les numéros d'erreur ou d
 
 
 ## Son histoire
+Le protocole FTP à été développer lors des année 1970-1971 par un étudiant pour facilité le transfert de fichier entre les ordinateurs. Mais il faudra attendre 1973 où les spécification initiale du protocole seront publié au grand public. Suite à cela le protocole aura droit à de nombreuses mise à jour pour répondre au besoins changeant au fur et a mesure des années. En 1994, nous auront droit à l'apparition de du protocole SFTP et FTPS qui sont des évolution du protocole FTP qui permet de transmettre des fichier de manière crypté en toute sécurité. 
 
-## Analyse du protocole di côte client et Wireshrark
+La popularité du protocole se créera au fils de années grâce a l'utilité de celui ci.
+(Les informations de cette partie on été trouvé par ChatGPT, car il à du naviguer sur nombreux site pour résumer l'histoire du protocole FTP et que donc sa fiabilité est suffisante et complète pour lui demander ce qu'il "sait")
+
+## Analyse du protocole avec Wireshrark
+Dans le but de mieux comprendre comment fonctionne le protocole FTP, je propose d'analyser celui ci avec Wireshrark en sachant que j'ai déja expliquer son fonctionnement basique dans la première partie.
+Pour cela on va lancer une capture Wireshrark et puis analyser ce qu'il se passe après chaque commande.
+
+Pour commencer, on va devoir se connecter au serveur en FTP avec la commande _FTP ftp.mcafee.com_ : 
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/4b70ecb7-4704-4b9d-9184-53357ba92550)
+Ici, dans Wireshrark, nous pouvons analyser plusieurs choses, premièrement, le protocole Utiliser bel et bien le protocole TCP avec les requetés SYN, SYN ACK et ACK. Ensuite le serveur va nous répondre avec le texte que le client à reçu, mais la chose la plus importante qu'il va recevoir est le numero 220 qui signifie au client que la connexion s'est bien établie.
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/64a1d031-7b33-45d5-9e18-6930d25ad778)
+
+Suite à cela le client va tenter de se connecter avec son user avec la commande _Name (ftp.mcafee:...): Anonymous _ : 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1fb84404-a98a-460f-9222-7e6c8395a3ed)
+
+On peut ici analyser dans Wireshrark que le client va toujours discuter en TCP pour se connecter avec son nom au serveur. On voir sur la trame 10 les information que le client envois au serveur pour se connecter ( _USER anaonymous_ ). ici le serveur va répondre avec le code 331 et le texte _pleas specify password_ . le code 331 veut dire que pour se connecter à cet utilisateur, il a besoin d'un mots de passe.
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/9d5522f7-bfb8-47a8-9463-6f03e3c4dc17)
+
+Pour inscrire le mot de passe, le client va utiliser la commande _password ...._ :
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/84d9d34e-7bd8-4f9d-9ecc-e3dd8f5ef7da)
+
+Ici la trace Wireshrark nous permet de voir la requête que le client fait avec le mots de passe qui est visible, cela est une grosse faille de sécurité. et le serveur va répondre avec le code 230 pour dire au client qu'il à bien réussi à se connecter.
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/28803af7-fa9c-429d-87b7-208b8a83d132)
+
+¨Pour analyser plus facilement et uniquement les échange du protocole FTP dans la trace, on peut utiliser la fonctionalité _follow_ de wireshark pour voir tout le contenu des échanges : 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/3b11ed71-c7ce-4ec8-ac65-d91fe13d0910)
+
 
 ## FTPS et SFTP
+
+comme vous avez pu le voir, le avec l'analyse Wireshrark ci dessous, le protocole FTP n'est pas du tout sécuriser et crypter. On même pu y retrouver le mots de passe du user que le client avait indiquer dans la requête vers le serveur sur Wireshrark. c'est pourquoi, vers les années 1994, deux sous protocoles de FTP on fiat leur apparition : SFTP et FTP
+
+## bibliographie
+

@@ -60,14 +60,29 @@ Ici la trace Wireshrark nous permet de voir la requête que le client fait avec 
 
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/28803af7-fa9c-429d-87b7-208b8a83d132)
 
-¨Pour analyser plus facilement et uniquement les échange du protocole FTP dans la trace, on peut utiliser la fonctionalité _follow_ de wireshark pour voir tout le contenu des échanges : 
+Pour analyser plus facilement et uniquement les échange du protocole FTP dans la trace, on peut utiliser la fonctionalité _follow_ de wireshark pour voir tout le contenu des échanges : 
 
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/3b11ed71-c7ce-4ec8-ac65-d91fe13d0910)
 
 
 ## FTPS et SFTP
 
-comme vous avez pu le voir, le avec l'analyse Wireshrark ci dessous, le protocole FTP n'est pas du tout sécuriser et crypter. On même pu y retrouver le mots de passe du user que le client avait indiquer dans la requête vers le serveur sur Wireshrark. c'est pourquoi, vers les années 1994, deux sous protocoles de FTP on fiat leur apparition : SFTP et FTP
+Comme vous avez pu le voir, le avec l'analyse Wireshrark ci dessus, le protocole FTP n'est pas du tout sécuriser et crypter. On même pu y retrouver le mots de passe du user que le client avait indiquer dans la requête vers le serveur sur Wireshrark. c'est pourquoi, vers les années 1994, deux sous protocoles de FTP on fait leur apparition : SFTP et FTP
+
+FTPS (File Transfert Protocol Secure)fonctionne exactement la comme le FTP à la seule différence que celui ci va être chiffré avec SSL ou TLS. Pour effectuer cela on peut demander au client de chiffrer les échange avec la commande _AUTH TLS_ ou _AUTH SSL_ ou _PROT P_ . On peut aussi utiliser le port 990 sur le serveur pour chiffrer automatiquement la demande de FTP.
+
+SFTP (Ssh File Transfert Protocol) va fonctionner un peu autrement, celui ci va fonctionner sur le principe d'un tunnel chiffrer en SSH. Pour cela le seul port utiliser sera le 22, qui est celui par défaut de SSH. Et donc les commandes et transfert de fichier se font par le le tunnel SSH en même temps.
+
+En conclusion, la faiblisses du FTP qui est la sécurité des données à été régler par le protocole FTPS et SFTP qui sécurise les données et est plus facile à configurer de ce point de vue la car il sont prévu pour.
 
 ## bibliographie
 
+
+- _Connexion à un système distant (ftp ) - Guide d'administration système : Services réseau. (s. d.). Moved. [https://docs.oracle.com/cd/E24843_01/html/E22298/remotehowtoaccess-14.html#:~:text=La%20commande%20ftp%20ouvre%20l,avec%20son%20système%20de%20fichiers.](https://docs.oracle.com/cd/E24843_01/html/E22298/remotehowtoaccess-14.html#:~:text=La%20commande%20ftp%20ouvre%20l,avec%20son%20syst%C3%A8me%20de%20fichiers.)_
+- _IT-Connect. (2021, 28 janvier). FTP, SFTP et FTPS pour les débutants [Vidéo]. YouTube. https://www.youtube.com/watch?v=FZ8TyOUSQMI_
+- _L'équipe éditoriale IONOS. (2023, 6 juillet). Commandes FTP : les 25 commandes FTP les plus importantes et leur utilisation. IONOS Digital Guide. https://www.ionos.fr/digitalguide/serveur/know-how/commandes-ftp/_
+- _Usama, A. (2020). Using Wireshark to Examine FTP Traffic. Linux Hint. https://linuxhint.com/examine-ftp-wireshark/_
+- _Contributeurs aux projets Wikimedia. (2002, 8 octobre). File Transfer Protocol — Wikipédia. Wikipédia, l'encyclopédie libre. https://fr.wikipedia.org/wiki/File_Transfer_Protocol_
+- _Contributeurs aux projets Wikimedia. (2013, 28 novembre). Liste des codes des réponses d'un serveur FTP — Wikipédia. Wikipédia, l'encyclopédie libre. [https://fr.wikipedia.org/wiki/Liste_des_codes_des_réponses_d'un_serveur_FTP](https://fr.wikipedia.org/wiki/Liste_des_codes_des_r%C3%A9ponses_d'un_serveur_FTP)_
+- _Pourquoi utiliser SFTP et FTPS au lieu de FTP - IONOS Assistance. (s. d.). IONOS Assistance. [https://www.ionos.fr/assistance/hebergement/configurer-et-gerer-lacces-ftp/pourquoi-utiliser-sftp-et-ftps-au-lieu-de-ftp/#:~:text=SFTP%20et%20FTPS%20-%20Les%20alternatives%20FTP%20sécurisées&amp;text=FTPS%20est%20donc%20une%20évolution,tunnel%20SSH%20chiffré%20par%20TLS.](https://www.ionos.fr/assistance/hebergement/configurer-et-gerer-lacces-ftp/pourquoi-utiliser-sftp-et-ftps-au-lieu-de-ftp/#:~:text=SFTP%20et%20FTPS%20-%20Les%20alternatives%20FTP%20s%C3%A9curis%C3%A9es&amp;text=FTPS%20est%20donc%20une%20%C3%A9volution,tunnel%20SSH%20chiffr%C3%A9%20par%20TLS.)_
+- (partie histoire du doc :) _ChatGpt. (s. d.). ChatGpt. https://chat.openai.com/_ avec ce prompt : _quel est l'histoire du protocole FTP_, et un résultat donnée avec ces dates en tant que Bullet point avec leur explication : 1970-1971, 1973, 1980, 1985  et 1994

@@ -80,7 +80,7 @@ SFTP (Ssh File Transfert Protocol) va fonctionner un peu autrement, celui ci va 
 
 En conclusion, la faiblisses du FTP qui est la sécurité des données à été régler par le protocole FTPS et SFTP qui sécurise les données et est plus facile à configurer d'un point de vue sécurité(par feux,.. ) car il sont prévu pour.
 
-## bibliographie
+## Bibliographie
 
 - _Connexion à un système distant (ftp ) - Guide d'administration système : Services réseau. (s. d.). Moved. [https://docs.oracle.com/cd/E24843_01/html/E22298/remotehowtoaccess-14.html#:~:text=La%20commande%20ftp%20ouvre%20l,avec%20son%20système%20de%20fichiers.](https://docs.oracle.com/cd/E24843_01/html/E22298/remotehowtoaccess-14.html#:~:text=La%20commande%20ftp%20ouvre%20l,avec%20son%20syst%C3%A8me%20de%20fichiers.)_
 - _IT-Connect. (2021, 28 janvier). FTP, SFTP et FTPS pour les débutants [Vidéo]. YouTube. https://www.youtube.com/watch?v=FZ8TyOUSQMI_

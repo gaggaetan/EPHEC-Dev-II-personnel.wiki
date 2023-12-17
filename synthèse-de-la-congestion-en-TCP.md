@@ -10,4 +10,12 @@ Comme dit plus haut, le protocole TCP à mis en place de nombreux façon d'évit
 
 slow
    start, congestion avoidance, fast retransmit, and fast recovery
+
+
+https://perso.univ-lyon1.fr/jean-patrick.gelas/img/tcp.pdf
+https://fr.wikipedia.org/wiki/Transmission_Control_Protocol#:~:text=Le%20d%C3%A9marrage%20lent%20du%20TCP,(appel%C3%A9e%20fen%C3%AAtre%20de%20r%C3%A9ception).
+https://datatracker.ietf.org/doc/html/rfc5681#section-1
+https://www.rfc-editor.org/rfc/rfc9293.html#name-tcp-congestion-control
+https://massive.io/fr/transfert-de-fichiers/congestion-reseau-transferts-de-fichiers-lents/#network-congestion
+https://www.youtube.com/watch?v=kRS4J-m5n04&ab_channel=AnandSeetharam
  

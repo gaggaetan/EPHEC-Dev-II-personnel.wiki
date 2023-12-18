@@ -61,6 +61,7 @@ Une fois fait cela, on peut relancer le serveur WEB avec la commande _apache2ctl
 La trace Wireshrark utiliser ici est le N°2 et le lien vers celle ci se trouve à la fin du wiki
 
 ## Troisième erreur
+
 Maintenant que l'on peut aller le sur site www.woodytoys.lab depuis le directeur, celui ci nous avait demander d'aussi pouvoir y aller en tapant l'url _htpp://www_ . Lors du test de celle ci on va écouter avec Wireshrark ce que le directeur envois comme requête et comme réponse. Une fois cela fait, on va tester ce que le directeur veut avec la commande _links htpp://www_ en ligne de commande. Malheureusement cela ne marche pas et on peut lire qu'il n'a pas trouver de host. Pour analyser cela plus concrètement, on peut regarder dans Wireshrark ce qu'il à envoyer et reçu comme requête.
 
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1d40e69a-ebd7-4470-9dbd-3c5e71118430)
@@ -76,4 +77,12 @@ Pour continuer on doit réinitialiser du coter client les information qu'il à r
 Le serveur WEB va autoriser qu'une requête www soit utiliser car dans sa configuration on peut utiliser cette abréviation alias ci pour récupèrer les fichers html :
 
 ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/b157d216-0873-48eb-bfec-9cb4ad7138e2)
+
+La trace Wireshrark utiliser ici est le N°3 et 4, le lien vers celle ci se trouve à la fin du wiki
+
+
+
+## Lien des traces : 
+
+
 

@@ -6,33 +6,82 @@ Pour résoudre ce soucis, de nombreux protocoles on mis des choses en place pour
 
 # TCP et la congestion d'un réseau
 
-Comme dit plus haut, le protocole TCP à mis en place de nombreuses façons d'éviter la congestion sur en réseau. Nous allons ici passer en revue les _X__ logique qui sont mis en place par TCP : 
+Comme dit plus haut, le protocole TCP à mis en place de nombreuses façons d'éviter la congestion sur en réseau. Nous allons ici passer en revue les 4 logiques qui sont mis en place par TCP pour éviter la congestion : Slow start,  congestion Avondance, fast retransmit et fast recovery.
 
 ## Slow start & congestion Avondance :
-Nous allons dans cette partie parler de slow start et de la congestion Avondance qui sont 2 phrases d'envois du nombre de paquets que TCP enovois. Plus concrètement, chaque connexion TCP va commencer par une phrase de slow start. 
+Nous allons dans cette partie parler de slow start et de la congestion Avondance qui sont 2 phrases d'envois du nombre de paquets que TCP envois. Plus concrètement, chaque connexion TCP va commencer par une phrase de slow start. 
 
-La phases Slow start de TCP permet après le "hand chacke" (SYN, SYNACK et SYN) à l'ouverture de liaison de définir la quantité de paquet qu'il va pouvoir envoyer à la suite. Pour cela, lors du "hand chacke", les deux appareils se seront partager la plus grand taille qu'un MSS (= paquet) peut faire pour eux 
-pour ensuite un envoyer un nombre X de MMS au client. le nombre de MMS est défini par la valeur du cwnd qui vaut :
-- 2 si SMSS > 2190 octets
-- 3 si 1095 octets < SMSS <= 2190 octets
-- 4 si SMSS <= 1095 octets
+La phases Slow start de TCP permet après le "hand Shake" (SYN, SYNACK et SYN) à l'ouverture de liaison de définir la quantité de paquet qu'il va pouvoir envoyer à la suite. Pour cela, lors du "hand Shake", les deux appareils se seront partager la plus grand taille qu'un MSS (= paquet) peut faire pour eux 
+pour ensuite un envoyer un nombre X de MMS au client. Le nombre de MMS envoyer est défini par la valeur du cwnd qui vaut :
+- cwnd = 2 si SMSS > 2190 octets
+- cwnd = 3 si 1095 octets < SMSS <= 2190 octets
+- cwnd = 4 si SMSS <= 1095 octets
 Donc en conclusion au plus le nombres d'octets max dans un paquet est petit au plus on va envoyer de paquet différent en un coup au client au premier envois.
-### slow start
-Une fois défini le nombre de paquet que l'on va envoyer et de données par paquet la premiere fois,  l'algoryme du slow start va prendre le relais. pour cela une fois les x MMS  envoyer, le client va dire par un ack s'il à tout bien reçu. si ce ack est reçu, alors le nombre de MMS va doubler pour le prochain envois. tout ceci va continuer jusqu'à ce que le client signifie par un ack qu'il n'a pas recu tout les paquet (donc il y a de la congestion), à partir de ce moment la, on va diviser le nombre de MMS par deux pour revenir à la dernière situation qui avait fonctionner pour ensuite passer en mode congestion Avondance.
+
+### Slow start
+Une fois défini le nombre de paquet que l'on va envoyer et de données par paquet pour la première fois,  l'algorithme du slow start va prendre le relais. pour cela une fois les x MMS  envoyer, le client va dire par un ACK s'il à tout bien reçu. si ce ACK est positif, alors le nombre de données (cwnd) envoyer va doubler va doubler et pour le prochain envois. Cela veut donc dire que nous auront plus de paquets MMS à envoyer. Tout ceci va continuer jusqu'à ce que le client signifie par un ACK qu'il n'a pas réussi à recevoir/traiter tout les paquets à temps (donc il y a de la congestion), à partir de ce moment la, on va diviser le nombre de données (cwnd) par deux pour revenir à la dernière situation qui avait fonctionner pour ensuite passer en mode congestion Avondance. Une autre raison pour la quelle on passerait en mode Congestion Avoidance est lorsque nous dépassons le seuil de ssthresh. Le seuil ssthresh est un nombre défini par le SYN/ACK lors du "hand shake" qui du le nombre maximum d'information que le slow start peut passer avant de passer en  Congestion Avoidance. (cela évite une congestion du réseau par un seul utilisateur)
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/dbb52cc9-ad89-4c47-99ab-9eaf580d9324)
+
+
 
 Voila une explication avec une trace Wireshrark :
+Pour commencer, nous avons,  le "hand Shake aux trois première lignes. Pour ensuite avoir les 9 premiers paquets d'informations qui vont partir vers le client :
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/a4784e16-8e1d-4065-a115-fc28c214fdbd)
+
+Une une fois ces 9 paquets bien arriver, le client va envoyer des ack pour dire qu'il à bien tout reçu : 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/9e693769-9d45-4892-831f-2e802189b538)
+
+Donc le client va envoyer 2 fois plus d'informations qu'avant que avant avec 16 paquets :
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/0d9c2a1c-f5e1-41b8-ba1d-7c5d0f1d5cb3)
+
+Pour plus de détail : entourer en rouge, nous pouvons voir le nombre de informations qui sont transmise, et en jaune fluo c'est la colonne du nombre de données qui ont pas encore été validé. Pour explication à la fin de la première image/transmission on peut voir qu'il y a 12174 informations qui n'on pas encore été confirmer. Suite à cela le ACK (image deux) viens les confirmer toutes (de la trame 5001 à 55381), cela va faire en sorte que le prochain envois d'information peut commencer avec 2 fois plus de données. Ce qui va donner l'image 3 
+
+
+### Congestion Avondance
+Comme dit plus tôt, une fois un paquet perdu ou bien le ssthresh dépassé, nous allons pouvoir passer à la phase de congestion Avondance. Cette phase va faire en sorte de toujours augmenter le nombre d'informations envoyé mais sans l'augmenter exponentiellement comme le fait slow start. Cette augmentation va se faire de manière linéaire: 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/ecde014f-a2c3-47b9-a715-d87e3b4939ff)
+
+En cas de perte de paquet, il y a deux option qui sont décider l'appareil qui envois les données, soit il recommence avec le slow start, soit il va légèrement descendre le ssthresh qui est ajusté en cas de détection de congestion, pour ensuite continuer en Congestion Avondance avec une évolution linéaire. Et pour le paquet perdu on va faire du Fast retransmit.
 
 
 
+## Fast retransmit & fast recovery
+Lorsque nous avons un une perdre de paquet TCP nous propose un procédure pour régler ces soucis au plus vite en ralentissant un minimum la connexion. Pour faire cela il va utiliser le fast retransmit et puis le fast recovery
+
+### Fast retransmit
+Comme dit plus haut en cas de perte de paquet et que donc le client ne recoit pas un paquet, le protocole TCP va utiliser l'algorithme fast retransmit pour régler ce soucis. Dans un premier temps, lors des réception de paquet TCP le client va toujours répondre par une ACK avec avec quel paquet il à reçu. Mais un cas de manque d'un paquet il va devoir en informer "l'envoyeur" et pour faire cela il va suivre un regle bien spécifique que je vais vous expliquer par un exemple : 
+
+Nous avons par exemple un premier paquet (N°1) qui arrive chez le client, celui ci répond avec un ACK qui précise le numéro du segment qu'il à bien reçu (N°1). Ensuite le client va recevoir non pas le second segment mais le troisième (N°3), le client va donc répondre avec un ack avec le numéro du dernier segment valide reçu qui est le N°1. le serveur qui envoit les segments le remarque mais n'en fait pas gaffe car c'est seulement le premier et que le segment N°2 pourrait juste être plus lent à arriver, donc celui ci envois le segment N°4. Mais le client n'a toujours pas reçu le 2 alors qu'il reçoit le N°4 donc il va renvoyer un ACK avec le N°2. Ceci va continuer pour le segment 5 sauf du côté client, à la troisième réception d'un ACK nommé DUP avec encore le même numéro de segment, celui ci va comprendre qu'il doit renvoyer le segment suivant (N°2) en Fast Retransmission et c'est ce qu'il va faire.
+
+voici un autre exemple imagé plus image trouvé sur internet : 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/be2de8fc-a8c9-4e12-be25-40adaed3532c)
+
+Et voici une analyse Wireshrark de ce phénomène: 
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/11c63365-c78d-408d-a18a-85d4ae8970ac)
+
+Dans cette trace Wireshrark, nous pouvons voir que de segment Wireshark sont envoyer sans soucis jusqu'à ce que Wireshrark nous met en évidence au N°6946 que le segment avant n'a pas été reçu et qu'il y a donc un saut dans la suite des segment qu'il est sensé recevoir. Suite à cela le de nouveau segment son envouer avec les informations au client. on peut continuer avec les ack des premier sergment TCP envoyer. Mais au N°6955 on peut voir que le client envois un ACK Dup suite au manque d'un segment dans les données. Ce ACK Dup va avoir comme N° de segment le dernier dans la liste qui est es correct (=> d'un poin de vue de l'ordre de récemption) qui est N°686410. Les 2 ACK suivant vont etre identique car le client ne va pas recevoir entre temps se segment manquant. Suite à ces 3 ACK Dup avec le même Numero de segment, celui qui envois les segment va comprendre qu'il faut revoyer le segment suivant au numéro qu'il revoit dans le ACK Dup. On peur voir cela avec le segment avec le N°6961 qui est un fast retransmission avec le segment perdu.
+
+### Fast recovery
+Le fast recovery s'effectue à la suite d'un paquet fast retransmission. Celui ci est effectuer du côté de l'envoyer des paquet et va attendre qu'un ACK de son fast retransmission arrive. Si celui ci arrive, il a allors permetre de dirrectement passer en mode Congestion Avoidance dans passer par le slow start. Par contre si aucun ACK n'est reçu, la transmission recommencera en mode slow start pour par le suite si tout se passe bien aller en mode Congestion Avoidance.
 
 
-fast retransmit, and fast recovery
 
+# Bibliography
 
-https://perso.univ-lyon1.fr/jean-patrick.gelas/img/tcp.pdf
-https://fr.wikipedia.org/wiki/Transmission_Control_Protocol#:~:text=Le%20d%C3%A9marrage%20lent%20du%20TCP,(appel%C3%A9e%20fen%C3%AAtre%20de%20r%C3%A9ception).
-https://datatracker.ietf.org/doc/html/rfc5681#section-1
-https://www.rfc-editor.org/rfc/rfc9293.html#name-tcp-congestion-control
-https://massive.io/fr/transfert-de-fichiers/congestion-reseau-transferts-de-fichiers-lents/#network-congestion
-https://www.youtube.com/watch?v=kRS4J-m5n04&ab_channel=AnandSeetharam
+- Anand Seetharam. (2019, 17 juin). TCP Congestion Control [Vidéo]. YouTube. https://www.youtube.com/watch?v=kRS4J-m5n04
+- Contributeurs aux projets Wikimedia. (2002, 26 juillet). Transmission Control Protocol — Wikipédia. Wikipédia, l'encyclopédie libre. [https://fr.wikipedia.org/wiki/Transmission_Control_Protocol#:~:text=Le%20démarrage%20lent%20du%20TCP,(appelée%20fenêtre%20de%20réception)](https://fr.wikipedia.org/wiki/Transmission_Control_Protocol#:~:text=Le%20d%C3%A9marrage%20lent%20du%20TCP,(appel%C3%A9e%20fen%C3%AAtre%20de%20r%C3%A9ception))
+- Contributeurs aux projets Wikimedia. (2008, 18 juin). Algorithme TCP — Wikipédia. Wikipédia, l'encyclopédie libre. https://fr.wikipedia.org/wiki/Algorithme_TCP
+- Donnelly, J. (s. d.). Congestion du réseau (pourquoi vos transferts de fichiers sont lents) - MASV. MASV. https://massive.io/fr/transfert-de-fichiers/congestion-reseau-transferts-de-fichiers-lents/#network-congestion
+- E, B. (s. d.). RFC 5681 : TCP Congestion Control. IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc5681#section-4
+- Ghassan, D. (s. d.). Exploration and evaluation of traditional TCP congestion control techniques. https://www.researchgate.net/figure/Fast-retransmit-mechanism-of-Tahoe_fig1_257517254.
+- Jean-Patrick, G. (s. d.). TCP/IP Protocole de transport (Université de Lyon). PDF. https://perso.univ-lyon1.fr/jean-patrick.gelas/img/tcp.pdf
+- TenDotOne. (2023, 16 mai). TCP Congestion Control Explained Part - 2 [Wireshark ] Algorithm |Slow Start | Congestion Avoidance [Vidéo]. YouTube. https://www.youtube.com/watch?v=luF5MWuw1DY
+- W. Eddy, E. (s. d.). RFC 9293 : Transmission Control Protocol (TCP). » RFC Editor. https://www.rfc-editor.org/rfc/rfc9293.html#name-tcp-congestion-control
  

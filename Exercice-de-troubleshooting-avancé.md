@@ -61,4 +61,19 @@ Une fois fait cela, on peut relancer le serveur WEB avec la commande _apache2ctl
 La trace Wireshrark utiliser ici est le N°2 et le lien vers celle ci se trouve à la fin du wiki
 
 ## Troisième erreur
-Maintenant que l'on peut aller le sur site www.woodytoys.lab depuis le directeur, celui ci nous avait demander d'aussi pouvoir y aller en tapant l'url _htpp://www_ . Lors du test de celle ci on va écouter sur le port 
+Maintenant que l'on peut aller le sur site www.woodytoys.lab depuis le directeur, celui ci nous avait demander d'aussi pouvoir y aller en tapant l'url _htpp://www_ . Lors du test de celle ci on va écouter avec Wireshrark ce que le directeur envois comme requête et comme réponse. Une fois cela fait, on va tester ce que le directeur veut avec la commande _links htpp://www_ en ligne de commande. Malheureusement cela ne marche pas et on peut lire qu'il n'a pas trouver de host. Pour analyser cela plus concrètement, on peut regarder dans Wireshrark ce qu'il à envoyer et reçu comme requête.
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/1d40e69a-ebd7-4470-9dbd-3c5e71118430)
+
+Apres de nombreuse requête au DNS pour résoudre la requête le serveur DNS va réponde avec un serveur Failure qui veut dire qu'il n'a pas réussi à trouve ce qui est demandé. mais lorsque nous analysons de plus près ce paquet, on peut voir que le client à faire une requete pour le domaine _www.woodytoys.__t__ab_ alors que nous avons fait une requête pour seulement _www_ . Cela veut dire que le client à automatiquement réjouter le _woodytoys.__t__ab à la suite. En sachent que pour que la requête réussisse, on devrait plutôt y rajouter _woodytoys.__l__ab_ . On sait aussi que toutes les informations qu'il reçoit sur le réseau vienne du DHCP, et c'est donc chez lui qu'il faut aller modifier cette mauvaise information qu'il envoie.
+
+Pour faire cela, on doit aller sur le fichier de configuration du dhcp qui se situe en _ect/dhcp/dhcpd.conf_ et modifier le _t_ en _l_ au niveau du nom de domaine distribuer. ![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/0d265ba4-936b-4331-ae27-84581946e801) Une fois cela fait, on peut redémarrer le DHCP en 'killant' le procès dhcpd en court (on retrouve le PID avec la commande _ps -A_ ) pour ensuite faire la commande dhcpd pour démarrer le dhcp.
+
+Pour continuer on doit réinitialiser du coter client les information qu'il à reçu du dhcp avec la commande _dhclient -r | dhclient_ . ¨Pour finir, le directeur va retenter de lancer la commande _links htpp://www_ qui va ici fonctionner.  On peut aussi le voir avec la requête qu'envois le directeur dans wireshark que le dhcp répond correctement avec IP du serveur WEB (192.168.0.4) car la requête le nom de domaine existant bel et bien.
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/83b1288b-e8ee-4180-a196-81b47dfa6bdd)
+
+Le serveur WEB va autoriser qu'une requête www soit utiliser car dans sa configuration on peut utiliser cette abréviation alias ci pour récupèrer les fichers html :
+
+![image](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/assets/104975033/b157d216-0873-48eb-bfec-9cb4ad7138e2)
+

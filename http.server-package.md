@@ -2,7 +2,7 @@ Je vais vous expliquer ici comment j'ai utiliser le package http.server de pytho
 
 Le lien vers le code : [ici](https://github.com/gaggaetan/EPHEC-Dev-II-personnel/tree/1c09ef5e9bcac288121d49f051248fbf821e03d2/web%20server)
 
-Le lien vers la vidéo : 
+Le lien vers la vidéo : [ici](https://ephec.sharepoint.com/:v:/r/sites/enregistrement796/Documents%20partages/General/Recordings/Nouvelle%20r%C3%A9union%20de%20canal-20231220_003833-Enregistrement%20de%20la%20r%C3%A9union.mp4?csf=1&web=1&e=O4biQV&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ### Explication du code : 
 

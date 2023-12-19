@@ -1,3 +1,5 @@
+### Le cycle DevOps
+
 Le cycle devops est une approche de programmation en continuité qui compte envirions 7 grandes phrases : 
 
 - __La planification__ : La phrase de planification à pour objectif de définir les besoins et exigence du projet. on va y définir les futur objectifs et fonctionnalité que l'on veut. (on peut aussi y décider des délais, budgets,..)
@@ -9,3 +11,6 @@ Le cycle devops est une approche de programmation en continuité qui compte envi
 - __Monitor__ : Une fois la nouvelle version de l'application déployer, nous allons recueillir les retours des clients sur leur expérience pour pouvoir ensuite recommencer un cycle DevOps qui va permettre de rajouter de nouvelles fonctionnalisées et modifier le programme pour correspondre aux exigence des clients.
 
 Comme vous avez pu le voir le cycle DevOps à pour objectif d'assurer une intégration fluide et continue des développements logiciels, de la planification initiale jusqu'à l'amélioration continue basée sur les retours des utilisateurs. Il favorise la collaboration entre les équipes de développement, d'exploitation et de qualité, tout en automatisant autant que possible les différentes phases du processus.
+
+
+### Bibliographie

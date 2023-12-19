@@ -25,3 +25,8 @@ En cas d'erreur, dans les documents que le client veut charger, nous avons aussi
 
 
 ### Bibliographie :
+
+- Create a Python Web Server - Python Tutorial. (s. d.). Learn Python Programming - Python Tutorial. https://pythonbasics.org/webserver/
+- howCode. (2018, 5 mars). Simple Python Web Server [Vidéo]. YouTube. https://www.youtube.com/watch?v=hFNZ6kdBgO0
+- http.server HTTP servers. (s. d.). Python documentation. https://docs.python.org/3/library/http.server.html
+- NeuralNine. (2021, 26 décembre). Simple HTTP Server in Python [Vidéo]. YouTube. https://www.youtube.com/watch?v=DeFST8tvtuI

@@ -42,4 +42,5 @@ Résultat dans ce cas :
 - Expression idiomatique : Génération à la demande. (s. d.). Bienvenue sur le site officiel UKO. https://www.ukonline.be/cours/python/opti/chapitre1-3
 - getCodingKnowledge. (2019, 16 mai). [14/??] Découverte des générateurs | Python 3 avancé pour débutants [Vidéo]. YouTube. https://www.youtube.com/watch?v=0CqY-k34eY4
 - Les itérateurs et les générateurs python. (s. d.). Python language de programmation apprendre cours tutoriaux django informatique dévelopement web internet script. https://python.doctor/page-iterateurs-iterator-generateur-generator-python
-- Van Den Shriek, V. (s. d.). EPHEC Moodle : Se connecter sur le site. EPHEC Moodle. https://moodle.ephec.be/mod/page/view.php?id=436411
+- Van Den Shriek, V. (s. d.). Python avancé : Ressources. EPHEC Moodle. https://moodle.ephec.be/mod/page/view.php?id=436411
+- Van Den Shriek, v. (s. d.). Dev II - 2T :Notions avancées de Python. EPHEC Moodle. https://moodle.ephec.be/pluginfile.php/651547/mod_resource/content/0/python_avance.pdf

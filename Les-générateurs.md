@@ -37,3 +37,9 @@ Résultat dans ce cas :
 ```
 
 ### Bibliographie
+
+- A. M, K. (s. d.). Guide pratiqueÂ : programmation fonctionnelle. Python documentation. [https://docs.python.org/fr/3/howto/functional.html?highlight=générateur#generator-expressions-and-list-comprehensions](https://docs.python.org/fr/3/howto/functional.html?highlight=g%C3%A9n%C3%A9rateur#generator-expressions-and-list-comprehensions)
+- Expression idiomatique : Génération à la demande. (s. d.). Bienvenue sur le site officiel UKO. https://www.ukonline.be/cours/python/opti/chapitre1-3
+- getCodingKnowledge. (2019, 16 mai). [14/??] Découverte des générateurs | Python 3 avancé pour débutants [Vidéo]. YouTube. https://www.youtube.com/watch?v=0CqY-k34eY4
+- Les itérateurs et les générateurs python. (s. d.). Python language de programmation apprendre cours tutoriaux django informatique dévelopement web internet script. https://python.doctor/page-iterateurs-iterator-generateur-generator-python
+- Van Den Shriek, V. (s. d.). EPHEC Moodle : Se connecter sur le site. EPHEC Moodle. https://moodle.ephec.be/mod/page/view.php?id=436411

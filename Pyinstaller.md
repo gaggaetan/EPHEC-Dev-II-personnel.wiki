@@ -1,5 +1,7 @@
 A la suite de ma tentative de rendre mon gros projet en "app-oo – Application Orienté-Objet" executable, j'ai eu beaocup de soucis comme par exemple : avec l'origine des fichers, les sockets qui fonctionnait plus,... .Suite à cela j'ai donc décider tenter de rendre mon projet en ligne de commande exécutable et cela fonctionner du premier coup et avec la commande la plus basique. c'est pourquoi je vais vous présenter mon projet en ligne de commande exécutable.
 
+Le lien vers la vidéo de l'exécutable en action : [ici](https://ephec.sharepoint.com/:v:/r/sites/enregistrement796/Documents%20partages/General/Recordings/R%C3%A9union%20dans%20%C2%AB%C2%A0General%C2%A0%C2%BB-20231219_035737-Enregistrement%20de%20la%20r%C3%A9union.mp4?csf=1&web=1&e=zEgLsj&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
 Qu'est ce que PyInstaller ? PyInstaller est un package python qui permet de de rendre un fichier/programme python en un exécutable et de automatiquement le traiter la dépendance des applications (package/python et leur versions). Il va aussi permettre gérer son exécution sur différent OS comme linux et Windows.
 
 Pour Expliquer comment fonctionne PyInstaller, je vais commencer par expliquer quel commande utiliser pour faire d'un projet un exécutable et quel sont ses paramètres possible. Pour Finir par expliquer ce que PyInstaller crée comme fichier lors de son exécution.

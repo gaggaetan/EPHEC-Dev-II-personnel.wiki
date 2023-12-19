@@ -14,3 +14,8 @@ Comme vous avez pu le voir le cycle DevOps à pour objectif d'assurer une intég
 
 
 ### Bibliographie
+
+- DevOps : définition, pratiques et avantages | NetApp. (s. d.). Intelligent data infrastructure for any workload | NetApp. https://www.netapp.com/fr/devops-solutions/what-is-devops/
+- Dortch, M. (s. d.). 6 étapes de DevOps - Cloudreach. Cloudreach. https://cloudreach.com/fr/blog/6-etapes-de-devops/
+- Simplilearn. (2021, 16 février). DevOps In 5 Minutes | What Is DevOps?| DevOps Explained | DevOps Tutorial For Beginners |Simplilearn [Vidéo]. YouTube. https://www.youtube.com/watch?v=Xrgk023l4lI
+- ChatGPT. (s. d.). ChatGPT. https://chat.openai.com/share/1aeea77f-f21d-4a48-ad0e-a4b8fc0b76aa (voila le lien vers la conversation que j'ai eu avec lui, j'estime que le sujet est assez connu et basic pour qu'il me donne ne réponse fiable)
